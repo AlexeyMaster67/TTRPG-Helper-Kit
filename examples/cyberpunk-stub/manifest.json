@@ -1,0 +1,11 @@
+{
+  "id": "cyberpunk-stub",
+  "name": "Cyberpunk RED System Stub",
+  "version": "0.1.0",
+  "type": "system",
+  "author": "AlexeyMaster67",
+  "description": "Starter system manifest stub for Cyberpunk RED plugin development.",
+  "entry": "system.json",
+  "minCoreVersion": "4.0.0",
+  "license": "PolyForm-Noncommercial-1.0.0"
+}

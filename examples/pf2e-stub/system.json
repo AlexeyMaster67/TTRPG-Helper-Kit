@@ -1,0 +1,12 @@
+{
+  "format": "ttrpgh-system-v1",
+  "systemId": "pathfinder2e",
+  "displayName": "Pathfinder 2e",
+  "diceCore": "1d20",
+  "actionEconomy": {
+    "actionsPerTurn": 3,
+    "reactionsPerRound": 1
+  },
+  "abilities": ["STR", "DEX", "CON", "INT", "WIS", "CHA"],
+  "notes": "Stub package. Migrate full rules logic from incubator/src/systems/pathfinder2e/."
+}

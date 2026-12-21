@@ -1,0 +1,12 @@
+{
+  "id": "srd-demo-pack",
+  "name": "SRD 5.2.1 Demo Pack",
+  "version": "1.0.0",
+  "type": "compendium",
+  "author": "AlexeyMaster67",
+  "description": "Minimal example compendium package compatible with SRD 5.2.1.",
+  "entry": "compendium.json",
+  "minCoreVersion": "4.0.0",
+  "system": "dnd5e-srd-5.2.1",
+  "license": "PolyForm-Noncommercial-1.0.0"
+}

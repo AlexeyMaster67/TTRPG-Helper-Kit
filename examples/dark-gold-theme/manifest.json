@@ -1,0 +1,11 @@
+{
+  "id": "dark-gold-theme",
+  "name": "Dark Gold Theme",
+  "version": "1.0.0",
+  "type": "theme",
+  "author": "AlexeyMaster67",
+  "description": "High-contrast dark minimal theme with warm gold accents.",
+  "entry": "theme.json",
+  "minCoreVersion": "4.0.0",
+  "license": "PolyForm-Noncommercial-1.0.0"
+}

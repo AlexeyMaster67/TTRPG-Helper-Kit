@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TTRPG Helper Studio</title>
+  <style>
+    :root {
+      --bg: #0f0f12;
+      --surface: #17171d;
+      --elevated: #202028;
+      --border: #2c2c35;
+      --text: #f3efe6;
+      --muted: #9e9aa8;
+      --accent: #d4a84f;
+      --accent-hover: #e3bd6d;
+      --danger: #e06666;
+      --ok: #58b384;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      padding: 14px 20px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 650;
+      letter-spacing: 0.02em;
+    }
+    .brand span.badge {
+      font-size: 11px;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    button {
+      background: var(--elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button:hover { border-color: var(--accent); }
+    button.primary {
+      background: var(--accent);
+      color: #14120c;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    button.primary:hover { background: var(--accent-hover); }
+    button.danger { color: var(--danger); border-color: #4a2a2a; }
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 220px 1fr 360px;
+      min-height: 0;
+    }
+    @media (max-width: 1024px) {
+      main { grid-template-columns: 1fr; }
+    }
+    nav {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    nav button {
+      text-align: left;
+      background: transparent;
+      border-color: transparent;
+      color: var(--muted);
+    }
+    nav button.active {
+      background: var(--elevated);
+      border-color: var(--border);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    section.editor {
+      padding: 20px;
+      overflow-y: auto;
+    }
+    aside.preview {
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+    label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    input, select, textarea {
+      background: var(--elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    .list-item small { color: var(--muted); display: block; }
+    pre {
+      margin: 0;
+      padding: 12px;
+      background: #0b0b0e;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      overflow: auto;
+      max-height: 360px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .status {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      border: 1px solid var(--border);
+      background: var(--elevated);
+    }
+    .status.ok { border-color: #2f6b4f; color: var(--ok); }
+    .status.err { border-color: #6b2f2f; color: var(--danger); }
+    .hidden { display: none; }
+    .swatch-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .swatch-row input[type="color"] {
+      width: 38px;
+      height: 34px;
+      padding: 2px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      TTRPG Helper Studio <span class="badge">OFFLINE</span>
+    </div>
+    <div class="actions">
+      <button id="btnValidate">Validate</button>
+      <button id="btnExportJson">Export JSON</button>
+      <button id="btnExportTtrpgh" class="primary">Export .ttrpgh</button>
+    </div>
+  </header>
+
+  <main>
+    <nav>
+      <button data-tab="manifest" class="active">Manifest</button>
+      <button data-tab="monsters">Monsters</button>
+      <button data-tab="spells">Spells</button>
+      <button data-tab="theme">Theme Tokens</button>
+      <div style="flex:1"></div>
+      <div style="font-size:11px;color:var(--muted);padding:6px 4px;">
+        Author: AlexeyMaster67<br />
+        PolyForm Noncommercial 1.0.0
+      </div>
+    </nav>
+
+    <section class="editor">
+      <!-- Manifest Tab -->
+      <div id="tab-manifest">
+        <h2>Package Manifest (<code>manifest.json</code>)</h2>
+        <div class="card">
+          <div class="grid-2">
+            <div class="field">
+              <label for="mId">Package ID</label>
+              <input id="mId" value="my-homebrew-pack" />
+            </div>
+            <div class="field">
+              <label for="mName">Display Name</label>
+              <input id="mName" value="My Homebrew Pack" />
+            </div>
+            <div class="field">
+              <label for="mVersion">Version</label>
+              <input id="mVersion" value="1.0.0" />
+            </div>
+            <div class="field">
+              <label for="mType">Package Type</label>
+              <select id="mType">
+                <option value="compendium">compendium</option>
+                <option value="theme">theme</option>
+                <option value="system">system</option>
+                <option value="module">module</option>
+                <option value="atlas">atlas</option>
+                <option value="worldbuilding">worldbuilding</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="mAuthor">Author</label>
+              <input id="mAuthor" value="AlexeyMaster67" />
+            </div>
+            <div class="field">
+              <label for="mMinCore">Min Core Version</label>
+              <input id="mMinCore" value="4.0.0" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="mDesc">Description</label>
+            <textarea id="mDesc">Custom .ttrpgh package built with TTRPG Helper Studio.</textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Monsters Tab -->
+      <div id="tab-monsters" class="hidden">
+        <h2>Monsters</h2>
+        <div class="card">
+          <div class="grid-2">
+            <div class="field"><label for="monName">Name</label><input id="monName" placeholder="Ash Crawler" /></div>
+            <div class="field"><label for="monCr">CR</label><input id="monCr" value="1" /></div>
+            <div class="field"><label for="monType">Type</label><input id="monType" value="Monstrosity" /></div>
+            <div class="field"><label for="monSize">Size</label><input id="monSize" value="Medium" /></div>
+            <div class="field"><label for="monAc">AC</label><input id="monAc" type="number" value="13" /></div>
+            <div class="field"><label for="monHp">HP Average</label><input id="monHp" type="number" value="26" /></div>
+          </div>
+          <button id="btnAddMonster" class="primary">Add Monster</button>
+        </div>
+        <div id="monsterList"></div>
+      </div>
+
+      <!-- Spells Tab -->
+      <div id="tab-spells" class="hidden">
+        <h2>Spells</h2>
+        <div class="card">
+          <div class="grid-2">
+            <div class="field"><label for="spName">Name</label><input id="spName" placeholder="Ember Ward" /></div>
+            <div class="field"><label for="spLevel">Level (0-9)</label><input id="spLevel" type="number" min="0" max="9" value="1" /></div>
+            <div class="field"><label for="spSchool">School</label><input id="spSchool" value="Evocation" /></div>
+            <div class="field"><label for="spRange">Range</label><input id="spRange" value="60 feet" /></div>
+          </div>
+          <div class="field"><label for="spDesc">Description</label><textarea id="spDesc" placeholder="Short effect description..."></textarea></div>
+          <button id="btnAddSpell" class="primary">Add Spell</button>
+        </div>
+        <div id="spellList"></div>
+      </div>
+
+      <!-- Theme Tab -->
+      <div id="tab-theme" class="hidden">
+        <h2>Theme Tokens (<code>theme.json</code>)</h2>
+        <div class="card">
+          <div class="grid-2" id="themeFields"></div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="preview">
+      <div id="validationBox" class="status ok">Ready. Click Validate to check package integrity.</div>
+      <div style="font-size:12px;color:var(--muted);">Live JSON Preview</div>
+      <pre id="jsonPreview"></pre>
+    </aside>
+  </main>
+
+  <script>
+    const state = {
+      activeTab: 'manifest',
+      monsters: [],
+      spells: [],
+      theme: {
+        bgPrimary: '#0f0f12',
+        bgSurface: '#17171d',
+        bgElevated: '#202028',
+        border: '#2c2c35',
+        textPrimary: '#f3efe6',
+        accent: '#d4a84f',
+      },
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const slugify = (s) => (s || '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'entry';
+
+    function getManifest() {
+      const type = $('mType').value;
+      return {
+        id: $('mId').value.trim(),
+        name: $('mName').value.trim(),
+        version: $('mVersion').value.trim(),
+        type,
+        author: $('mAuthor').value.trim() || 'AlexeyMaster67',
+        description: $('mDesc').value.trim(),
+        entry: type === 'theme' ? 'theme.json' : 'compendium.json',
+        minCoreVersion: $('mMinCore').value.trim() || '4.0.0',
+        license: 'PolyForm-Noncommercial-1.0.0',
+      };
+    }
+
+    function getPayloadFiles() {
+      const manifest = getManifest();
+      const files = [{ name: 'manifest.json', content: JSON.stringify(manifest, null, 2) }];
+      if (manifest.type === 'theme') {
+        files.push({
+          name: 'theme.json',
+          content: JSON.stringify({ format: 'ttrpgh-theme-v1', mode: 'dark', tokens: state.theme }, null, 2),
+        });
+      } else {
+        files.push({
+          name: 'compendium.json',
+          content: JSON.stringify({
+            format: 'ttrpgh-compendium-v1',
+            system: 'SRD 5.2.1',
+            monsters: state.monsters,
+            spells: state.spells,
+          }, null, 2),
+        });
+      }
+      return files;
+    }
+
+    function validateCurrent() {
+      const errors = [];
+      const m = getManifest();
+      for (const k of ['id', 'name', 'version', 'type']) {
+        if (!m[k]) errors.push(`Missing manifest field: ${k}`);
+      }
+      if (m.id && !/^[a-z0-9-]+$/.test(m.id)) {
+        errors.push('Package ID should use lowercase letters, numbers, and hyphens only.');
+      }
+      const forbidden = ['.exe', '.dll', '.bat', '.cmd', '.ps1', '.vbs'];
+      for (const f of getPayloadFiles()) {
+        if (forbidden.some((ext) => f.name.toLowerCase().endsWith(ext))) {
+          errors.push(`Forbidden file type: ${f.name}`);
+        }
+        if (f.name.includes('..') || f.name.startsWith('/')) {
+          errors.push(`Unsafe path: ${f.name}`);
+        }
+      }
+      const box = $('validationBox');
+      if (errors.length === 0) {
+        box.className = 'status ok';
+        box.textContent = `Valid package "${m.id}" (${getPayloadFiles().length} files).`;
+        return true;
+      }
+      box.className = 'status err';
+      box.textContent = `Validation failed: ${errors.join(' | ')}`;
+      return false;
+    }
+
+    function renderThemeFields() {
+      const container = $('themeFields');
+      container.innerHTML = '';
+      for (const [key, val] of Object.entries(state.theme)) {
+        const wrap = document.createElement('div');
+        wrap.className = 'field';
+        wrap.innerHTML = `<label>${key}</label>`;
+        const row = document.createElement('div');
+        row.className = 'swatch-row';
+        const picker = document.createElement('input');
+        picker.type = 'color';
+        picker.value = val;
+        const text = document.createElement('input');
+        text.value = val;
+        picker.addEventListener('input', () => {
+          state.theme[key] = picker.value;
+          text.value = picker.value;
+          renderPreview();
+        });
+        text.addEventListener('input', () => {
+          state.theme[key] = text.value;
+          if (/^#[0-9a-fA-F]{6}$/.test(text.value)) picker.value = text.value;
+          renderPreview();
+        });
+        row.append(picker, text);
+        wrap.append(row);
+        container.append(wrap);
+      }
+    }
+
+    function renderLists() {
+      const ml = $('monsterList');
+      ml.innerHTML = state.monsters.map((m, i) => `
+        <div class="list-item">
+          <div><strong>${m.name}</strong><small>CR ${m.cr} · ${m.size} ${m.type} · AC ${m.ac} · HP ${m.hp.average}</small></div>
+          <button class="danger" onclick="removeMonster(${i})">Remove</button>
+        </div>
+      `).join('');
+
+      const sl = $('spellList');
+      sl.innerHTML = state.spells.map((s, i) => `
+        <div class="list-item">
+          <div><strong>${s.name}</strong><small>Level ${s.level} · ${s.school} · ${s.range}</small></div>
+          <button class="danger" onclick="removeSpell(${i})">Remove</button>
+        </div>
+      `).join('');
+    }
+
+    window.removeMonster = (i) => { state.monsters.splice(i, 1); renderLists(); renderPreview(); };
+    window.removeSpell = (i) => { state.spells.splice(i, 1); renderLists(); renderPreview(); };
+
+    function renderPreview() {
+      const bundle = Object.fromEntries(getPayloadFiles().map((f) => [f.name, JSON.parse(f.content)]));
+      $('jsonPreview').textContent = JSON.stringify(bundle, null, 2);
+    }
+
+    // Minimal pure-JS CRC32 + ZIP (STORE) writer for offline .ttrpgh export
+    const crcTable = new Uint32Array(256).map((_, i) => {
+      let c = i;
+      for (let j = 0; j < 8; j++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+      return c >>> 0;
+    });
+    function crc32(bytes) {
+      let crc = 0xffffffff;
+      for (let i = 0; i < bytes.length; i++) crc = crcTable[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+      return (crc ^ 0xffffffff) >>> 0;
+    }
+    function buildZipBlob(files) {
+      const enc = new TextEncoder();
+      const locals = [];
+      const centrals = [];
+      let offset = 0;
+      for (const f of files) {
+        const nameBytes = enc.encode(f.name);
+        const dataBytes = enc.encode(f.content);
+        const crc = crc32(dataBytes);
+        const lh = new Uint8Array(30);
+        const lhv = new DataView(lh.buffer);
+        lhv.setUint32(0, 0x04034b50, true);
+        lhv.setUint16(4, 20, true);
+        lhv.setUint16(6, 0x0800, true);
+        lhv.setUint32(14, crc, true);
+        lhv.setUint32(18, dataBytes.length, true);
+        lhv.setUint32(22, dataBytes.length, true);
+        lhv.setUint16(26, nameBytes.length, true);
+        locals.push(lh, nameBytes, dataBytes);
+
+        const ch = new Uint8Array(46);
+        const chv = new DataView(ch.buffer);
+        chv.setUint32(0, 0x02014b50, true);
+        chv.setUint16(4, 20, true);
+        chv.setUint16(6, 20, true);
+        chv.setUint16(8, 0x0800, true);
+        chv.setUint32(16, crc, true);
+        chv.setUint32(20, dataBytes.length, true);
+        chv.setUint32(24, dataBytes.length, true);
+        chv.setUint16(28, nameBytes.length, true);
+        chv.setUint32(42, offset, true);
+        centrals.push(ch, nameBytes);
+        offset += lh.length + nameBytes.length + dataBytes.length;
+      }
+      const cdLen = centrals.reduce((s, a) => s + a.length, 0);
+      const eocd = new Uint8Array(22);
+      const ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(8, files.length, true);
+      ev.setUint16(10, files.length, true);
+      ev.setUint32(12, cdLen, true);
+      ev.setUint32(16, offset, true);
+      return new Blob([...locals, ...centrals, eocd], { type: 'application/zip' });
+    }
+
+    function downloadBlob(blob, filename) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    document.querySelectorAll('nav button[data-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('nav button[data-tab]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.activeTab = btn.dataset.tab;
+        ['manifest', 'monsters', 'spells', 'theme'].forEach((t) => {
+          $(`tab-${t}`).classList.toggle('hidden', t !== state.activeTab);
+        });
+      });
+    });
+
+    ['mId', 'mName', 'mVersion', 'mType', 'mAuthor', 'mMinCore', 'mDesc'].forEach((id) => {
+      $(id).addEventListener('input', renderPreview);
+    });
+
+    $('btnAddMonster').addEventListener('click', () => {
+      const name = $('monName').value.trim();
+      if (!name) return;
+      state.monsters.push({
+        id: slugify(name),
+        name,
+        cr: $('monCr').value.trim() || '1',
+        type: $('monType').value.trim() || 'Monstrosity',
+        size: $('monSize').value.trim() || 'Medium',
+        ac: Number($('monAc').value) || 12,
+        hp: { average: Number($('monHp').value) || 20 },
+        source: 'custom',
+      });
+      $('monName').value = '';
+      renderLists();
+      renderPreview();
+    });
+
+    $('btnAddSpell').addEventListener('click', () => {
+      const name = $('spName').value.trim();
+      const desc = $('spDesc').value.trim();
+      if (!name || !desc) return;
+      state.spells.push({
+        id: slugify(name),
+        name,
+        level: Math.max(0, Math.min(9, Number($('spLevel').value) || 0)),
+        school: $('spSchool').value.trim() || 'Evocation',
+        range: $('spRange').value.trim() || '60 feet',
+        description: desc,
+        source: 'custom',
+      });
+      $('spName').value = '';
+      $('spDesc').value = '';
+      renderLists();
+      renderPreview();
+    });
+
+    $('btnValidate').addEventListener('click', validateCurrent);
+
+    $('btnExportJson').addEventListener('click', () => {
+      if (!validateCurrent()) return;
+      const m = getManifest();
+      const bundle = Object.fromEntries(getPayloadFiles().map((f) => [f.name, JSON.parse(f.content)]));
+      downloadBlob(new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' }), `${m.id}.json`);
+    });
+
+    $('btnExportTtrpgh').addEventListener('click', () => {
+      if (!validateCurrent()) return;
+      const m = getManifest();
+      downloadBlob(buildZipBlob(getPayloadFiles()), `${m.id}-${m.version}.ttrpgh`);
+    });
+
+    renderThemeFields();
+    renderLists();
+    renderPreview();
+  </script>
+</body>
+</html>

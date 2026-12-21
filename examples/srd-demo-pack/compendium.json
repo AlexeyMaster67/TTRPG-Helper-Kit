@@ -1,0 +1,39 @@
+{
+  "format": "ttrpgh-compendium-v1",
+  "system": "SRD 5.2.1",
+  "monsters": [
+    {
+      "id": "ash-crawler",
+      "name": "Ash Crawler",
+      "size": "Medium",
+      "type": "Monstrosity",
+      "alignment": "Unaligned",
+      "cr": "1",
+      "ac": 13,
+      "hp": { "average": 26, "formula": "4d8 + 8" },
+      "speed": { "walk": 30, "climb": 20 },
+      "abilities": { "str": 14, "dex": 13, "con": 14, "int": 3, "wis": 11, "cha": 4 },
+      "traits": [
+        { "name": "Cinder Hide", "description": "Resistance to fire damage." }
+      ],
+      "actions": [
+        { "name": "Bite", "attackBonus": 4, "reach": "5 ft.", "damage": "1d8 + 2 piercing" }
+      ],
+      "source": "custom"
+    }
+  ],
+  "spells": [
+    {
+      "id": "ember-ward",
+      "name": "Ember Ward",
+      "level": 1,
+      "school": "Abjuration",
+      "castingTime": "1 reaction",
+      "range": "Self",
+      "components": ["V", "S"],
+      "duration": "1 round",
+      "description": "Warm embers flare around you, granting resistance to cold damage until the start of your next turn.",
+      "source": "custom"
+    }
+  ]
+}

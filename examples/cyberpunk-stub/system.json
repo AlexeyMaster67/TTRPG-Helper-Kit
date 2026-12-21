@@ -1,0 +1,9 @@
+{
+  "format": "ttrpgh-system-v1",
+  "systemId": "cyberpunk-red",
+  "displayName": "Cyberpunk RED",
+  "diceCore": "1d10",
+  "initiative": "REF + 1d10",
+  "stats": ["INT", "REF", "DEX", "TECH", "COOL", "WILL", "LUCK", "MOVE", "BODY", "EMP"],
+  "notes": "Stub package. Migrate full rules logic from incubator/src/systems/cyberpunk_red/."
+}

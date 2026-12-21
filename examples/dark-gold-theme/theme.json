@@ -1,0 +1,20 @@
+{
+  "format": "ttrpgh-theme-v1",
+  "mode": "dark",
+  "tokens": {
+    "bgPrimary": "#0f0f12",
+    "bgSurface": "#17171d",
+    "bgElevated": "#202028",
+    "border": "#2e2c26",
+    "textPrimary": "#f3efe6",
+    "textMuted": "#a49d8d",
+    "accent": "#d4a84f",
+    "accentHover": "#e3bd6d",
+    "danger": "#d95f5f",
+    "success": "#58b384"
+  },
+  "typography": {
+    "fontSans": "Inter, system-ui, sans-serif",
+    "fontMono": "JetBrains Mono, Consolas, monospace"
+  }
+}
